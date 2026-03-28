@@ -125,6 +125,8 @@ namespace ORB_SLAM3 {
     }
 
     Settings::Settings(const std::string &configFile, const int& sensor) :
+    calibration1_(nullptr), calibration2_(nullptr),
+    originalCalib1_(nullptr), originalCalib2_(nullptr),
     bNeedToUndistort_(false), bNeedToRectify_(false), bNeedToResize1_(false), bNeedToResize2_(false) {
         sensor_ = sensor;
 
@@ -537,8 +539,13 @@ namespace ORB_SLAM3 {
             output << "Kannala-Brandt";
         }
         output << ")" << ": [";
-        for(size_t i = 0; i < settings.originalCalib1_->size(); i++){
-            output << " " << settings.originalCalib1_->getParameter(i);
+        if(settings.originalCalib1_){
+            for(size_t i = 0; i < settings.originalCalib1_->size(); i++){
+                output << " " << settings.originalCalib1_->getParameter(i);
+            }
+        }
+        else{
+            output << " <not-set>";
         }
         output << " ]" << endl;
 
@@ -559,8 +566,13 @@ namespace ORB_SLAM3 {
                 output << "Kannala-Brandt";
             }
             output << "" << ": [";
-            for(size_t i = 0; i < settings.originalCalib2_->size(); i++){
-                output << " " << settings.originalCalib2_->getParameter(i);
+            if(settings.originalCalib2_){
+                for(size_t i = 0; i < settings.originalCalib2_->size(); i++){
+                    output << " " << settings.originalCalib2_->getParameter(i);
+                }
+            }
+            else{
+                output << " <not-set>";
             }
             output << " ]" << endl;
 
